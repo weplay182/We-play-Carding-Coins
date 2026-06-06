@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WePlay Gold Coins Shop</title>
+    <style>
+        :root {
+            --bg-dark: #0b0c10;
+            --card-bg: #1f2833;
+            --neon-gold: #ffcc00;
+            --easypaisa-green: #22c55e;
+            --text-light: #ffffff;
+            --text-muted: #94a3b8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        /* Top Header & Support Info */
+        header {
+            text-align: center;
+            padding: 40px 0;
+            border-bottom: 2px solid #2f3b4c;
+            margin-bottom: 40px;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            color: var(--neon-gold);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+
+        .helpline {
+            background: rgba(255, 204, 0, 0.1);
+            border: 1px solid var(--neon-gold);
+            padding: 10px 20px;
+            border-radius: 30px;
+            display: inline-block;
+            font-weight: bold;
+            color: var(--neon-gold);
+            margin-top: 10px;
+        }
+
+        /* Products Grid */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+
+        .product-card {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            padding: 25px;
+            text-align: center;
+            border: 1px solid #2f3b4c;
+            transition: transform 0.3s, border-color 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--neon-gold);
+        }
+
+        .coin-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .product-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            color: var(--text-light);
+        }
+
+        .price-tag {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--neon-gold);
+            margin-bottom: 20px;
+        }
+
+        .order-btn {
+            background-color: var(--neon-gold);
+            color: #000;
+            border: none;
+            padding: 12px 25px;
+            width: 100%;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background 0.2s;
+        }
+
+        .order-btn:hover {
+            background-color: #e6b800;
+        }
+
+        /* Payment & Upload Section Split */
+        .billing-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            background-color: #11141a;
+            padding: 40px;
+            border-radius: 16px;
+            border: 1px dashed #2f3b4c;
+            margin-bottom: 60px;
+        }
+
+        @media (max-width: 768px) {
+            .billing-section {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* EasyPaisa Box Details */
+        .payment-box {
+            background: rgba(34, 197, 94, 0.05);
+            border: 1px solid var(--easypaisa-green);
+            padding: 25px;
+            border-radius: 8px;
+        }
+
+        .payment-box h2 {
+            color: var(--easypaisa-green);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .account-details p {
+            font-size: 1.1rem;
+            margin-bottom: 12px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #22c55e33;
+        }
+
+        .account-details strong {
+            color: var(--text-light);
+        }
+
+        /* Receipt Form Styling */
+        .upload-box {
+            background: #1a1f29;
+            padding: 25px;
+            border-radius: 8px;
+            border: 1px solid #2f3b4c;
+        }
+
+        .upload-box h2 {
+            margin-bottom: 20px;
+            color: var(--text-light);
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px;
+            background: #0b0c10;
+            border: 1px solid #2f3b4c;
+            color: #fff;
+            border-radius: 6px;
+            outline: none;
+        }
+
+        .form-group input:focus {
+            border-color: var(--neon-gold);
+        }
+
+        .submit-btn {
+            background-color: var(--easypaisa-green);
+            color: white;
+            border: none;
+            padding: 14px;
+            width: 100%;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .submit-btn:hover {
+            background-color: #1a9f4c;
+        }
+
+        /* Success Message Popup Placement */
+        .success-message {
+            display: none;
+            background: rgba(34, 197, 94, 0.2);
+            color: #22c55e;
+            border: 1px solid var(--easypaisa-green);
+            padding: 15px;
+            border-radius: 6px;
+            text-align: center;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        footer {
+            text-align: center;
+            color: var(--text-muted);
+            padding: 30px 0;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <!-- Header & Helpline -->
+        <header>
+            <h1>WePlay Gold Coins Shop</h1>
+            <p>Select your coin package, transfer payment, and upload your proof voucher below.</p>
+            <div class="helpline">📞 Helpline Support: 03483271228</div>
+        </header>
+
+        <!-- Dynamic Products List -->
+        <section class="products-grid">
+            
+            <!-- Item 1 -->
+            <div class="product-card">
+                <span class="coin-icon">🪙</span>
+                <h3>10K WePlay Gold Coins</h3>
+                <div class="price-tag">Rs 1,000</div>
+                <button class="order-btn" onclick="selectProduct('10K Gold Coins - Rs 1000')">Buy Package</button>
+            </div>
+
+            <!-- Item 2 -->
+            <div class="product-card">
+                <span class="coin-icon">💰</span>
+                <h3>20K WePlay Gold Coins</h3>
+                <div class="price-tag">Rs 1,800</div>
+                <button class="order-btn" onclick="selectProduct('20K Gold Coins - Rs 1800')">Buy Package</button>
+            </div>
+
+            <!-- Item 3 -->
+            <div class="product-card">
+                <span class="coin-icon">💳</span>
+                <h3>30K WePlay Gold Coins</h3>
+                <div class="price-tag">Rs 2,400</div>
+                <button class="order-btn" onclick="selectProduct('30K Gold Coins - Rs 2400')">Buy Package</button>
+            </div>
+
+            <!-- Item 4 -->
+            <div class="product-card">
+                <span class="coin-icon">💎</span>
+                <h3>40K WePlay Gold Coins</h3>
+                <div class="price-tag">Rs 3,200</div>
+                <button class="order-btn" onclick="selectProduct('40K Gold Coins - Rs 3200')">Buy Package</button>
+            </div>
+
+            <!-- Item 5 -->
+            <div class="product-card">
+                <span class="coin-icon">👑</span>
+                <h3>50K WePlay Gold Coins</h3>
+                <div class="price-tag">Rs 3,800</div>
+                <button class="order-btn" onclick="selectProduct('50K Gold Coins - Rs 3800')">Buy Package</button>
+            </div>
+
+            <!-- Item 6 -->
+            <div class="product-card">
+                <span class="coin-icon">🏆</span>
+                <h3>100K WePlay Gold Coins</h3>
+                <div class="price-tag">Rs 7,000</div>
+                <button class="order-btn" onclick="selectProduct('100K Gold Coins - Rs 7000')">Buy Package</button>
+            </div>
+
+        </section>
+
+        <!-- Payment & Verification Container -->
+        <section class="billing-section" id="payment-area">
+            
+            <!-- Account Info -->
+            <div class="payment-box">
+                <h2>📱 EasyPaisa Payment Method</h2>
+                <p style="margin-bottom: 20px; color: var(--text-muted);">Please transfer the exact amount matching your desired package to the mobile merchant account below:</p>
+                
+                <div class="account-details">
+                    <p>Account Provider: <strong style="color: var(--easypaisa-green);">EasyPaisa</strong></p>
+                    <p>Account Number: <strong>03483271228</strong></p>
+                    <p>Account Title Name: <strong>Abdur Rauf</strong></p>
+                </div>
+                
+                <p style="margin-top: 20px; font-size: 0.85rem; color: #ef4444;">
+                    ⚠ Important: Make sure the receiver title shows <strong>Abdur Rauf</strong> before hitting send to avoid faulty transactions.
+                </p>
+            </div>
+
+            <!-- Receipt Upload System -->
+            <div class="upload-box">
+                <h2>📤 Verification Center</h2>
+                
+                <form id="receiptForm" onsubmit="handleReceiptSubmit(event)">
+                    <div class="form-group">
+                        <label for="selected-package">Selected Package</label>
+                        <select id="selected-package" required>
+                            <option value="">-- Choose or click standard package --</option>
+                            <option value="10K Gold Coins - Rs 1000">10K WePlay Coins (Rs 1000)</option>
+                            <option value="20K Gold Coins - Rs 1800">20K WePlay Coins (Rs 1800)</option>
+                            <option value="30K Gold Coins - Rs 2400">30K WePlay Coins (Rs 2400)</option>
+                            <option value="40K Gold Coins - Rs 3200">40K WePlay Coins (Rs 3200)</option>
+                            <option value="50K Gold Coins - Rs 3800">50K WePlay Coins (Rs 3800)</option>
+                            <option value="100K Gold Coins - Rs 7000">100K WePlay Coins (Rs 7000)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="user-phone">Your Contact/EasyPaisa Phone Number</label>
+                        <input type="text" id="user-phone" placeholder="e.g. 03xxxxxxxxx" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="receipt-file">Upload Receipt Snapshot (Image/Screenshot)</label>
+                        <input type="file" id="receipt-file" accept="image/*" required>
+                    </div>
+
+                    <button type="submit" class="submit-btn">Verify Payment & Submit</button>
+                </form>
+
+                <div class="success-message" id="alertBox">
+                    ✅ Receipt submitted successfully! Administrative staff will verify and release your coins shortly.
+                </div>
+            </div>
+
+        </section>
+
+        <footer>
+            <p>&copy; 2026 WePlay Platform. Support Contact Line: 03483271228</p>
+        </footer>
+
+    </div>
+
+    <!-- Frontend Interactive Logic Script -->
+    <script>
+        // Automatically selects the corresponding item inside the upload form dropdown when a user clicks 'Buy Package'
+        function selectProduct(packageName) {
+            document.getElementById('selected-package').value = packageName;
+            document.getElementById('payment-area').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Handles validation UI updates when form gets sent
+        function handleReceiptSubmit(e) {
+            e.preventDefault();
+            
+            // Displays front-end validation check marker
+            const alertBox = document.getElementById('alertBox');
+            alertBox.style.display = 'block';
+            
+            // Clear input contexts
+            document.getElementById('receiptForm').reset();
+            
+            // Automatically clears notification message after 7 seconds loop
+            setTimeout(() => {
+                alertBox.style.display = 'none';
+            }, 7000);
+        }
+    </script>
+</body>
+</html>
